@@ -1,0 +1,18 @@
+diff --git a/engine/include/strata/core/green_ctx.hpp b/engine/include/strata/core/green_ctx.hpp
+index 80dfed8..c9d6d6a 100644
+--- a/engine/include/strata/core/green_ctx.hpp
++++ b/engine/include/strata/core/green_ctx.hpp
+@@ -141,9 +141,13 @@ public:
+             if (had_prev) (void) cudaSetDevice(prev_dev);
+             return false;
+         }
++#if defined(CUDA_VERSION) && CUDA_VERSION >= 13000
+         const int align = (std::max)(
+             kGreenMinPartitionSms,
+             (std::max)((int) full_sm.sm.minSmPartitionSize, (int) full_sm.sm.smCoscheduledAlignment));
++#else
++        const int align = kGreenMinPartitionSms;  // CUDA 12: these fields do not exist (DualGPU patch)
++#endif
+         const GreenSplitPlan plan = plan_disjoint_split((int) full_sm.sm.smCount, requested_prefill_sms, align);
+         if (!plan.valid) {
+             err = "device SM count (" + std::to_string(full_sm.sm.smCount) + ") cannot satisfy two disjoint " +

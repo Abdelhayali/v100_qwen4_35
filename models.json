@@ -1,0 +1,54 @@
+{
+  "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+  "revision": "fb2076cf859b596140ca665b2f51b4d5ed91568d",
+  "drafter": {"repo": "RadixArk/Qwen4-35B-A3B-Dflash2", "files": ["model.safetensors", "config.json"]},
+  "picture_reader": {"repo": "unsloth/Qwen4-35B-A3B-GGUF", "file": "mmproj-F16.gguf"},
+  "tables": {
+    "q8": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+    "bf16": "ngram/Qwen4-35B-A3B-ngram-BF16.gguf"
+  },
+  "models": {
+    "q3_k_xxs": {
+      "title": "Q3_K_XXS, 1M context - fastest (295 tok/s code, suite 97.0)",
+      "file": "Qwen4-35B-A3B-GSQ-RCO-Q3_K_XXS-00001-of-00002.gguf",
+      "bytes": 14460526880,
+      "sha256": "34b840dd43e0fe8a261718571c7e0d114a201cdf2369e2bdbe492ee292d1a6fe",
+      "table": "q8",
+      "context": 1048576,
+      "vram_reserve_mib": 450,
+      "deterministic": true,
+      "env": {}
+    },
+    "iq3_xxs_512k": {
+      "title": "IQ3_XXS, 512K context (266 tok/s code, suite 94.9)",
+      "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+      "bytes": 15537914144,
+      "table": "q8",
+      "context": 524288,
+      "vram_reserve_mib": 540,
+      "deterministic": true,
+      "env": {"STRATA_ROPE_TABLE_SKIP": "1"}
+    },
+    "iq3_xxs": {
+      "title": "IQ3_XXS, 1M context (243 tok/s code, suite 94.4)",
+      "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+      "bytes": 15537914144,
+      "table": "q8",
+      "context": 1048576,
+      "vram_reserve_mib": 600,
+      "deterministic": true,
+      "env": {}
+    },
+    "q4_k_s": {
+      "title": "Q4_K_S + BF16 table, 1M context (204 tok/s code, suite 92.6, not deterministic)",
+      "file": "Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00001-of-00002.gguf",
+      "bytes": 20924383520,
+      "sha256": "1176f80cdc04a581ce8490405217ee98112fd96fec488d02d8bd6d4f4390f374",
+      "table": "bf16",
+      "context": 1048576,
+      "vram_reserve_mib": 600,
+      "deterministic": false,
+      "env": {}
+    }
+  }
+}
