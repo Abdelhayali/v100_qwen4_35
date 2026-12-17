@@ -1,5 +1,7 @@
 # Qwen4-35B-A3B on a single Tesla V100 16 GB: up to 295 tok/s
 
+![About 300 tokens per second on a single Tesla V100 16 GB with Qwen4-35B-A3B](v100-300tps.png)
+
 A ready engine, three models and two scripts. One V100, 1M-token context, OpenAI-compatible server.
 Pictures are read on the CPU, so the card holds only the text model.
 
